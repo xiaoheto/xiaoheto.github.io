@@ -11,7 +11,7 @@
 ### 2. 推送代码到 GitHub
 
 ```bash
-cd zining.github.io
+cd xiaoheto.github.io
 git remote remove origin  # 移除原来的 al-folio 仓库链接
 git remote add origin https://github.com/xiaoheto/xiaoheto.github.io.git
 git branch -M main
@@ -54,10 +54,10 @@ bundle exec jekyll serve
 
 ### 更新个人信息
 
-- **基本信息**: 编辑 `_config.yml` 中的 `first_name`, `last_name`, `email` 等字段
-- **社交媒体**: 编辑 `_data/socials.yml`
+- **基本信息**: 编辑 `_config.yml` 中的 `first_name` 和 `last_name`，并同步 `_data/cv.yml` 的 `cv.name`
+- **社交媒体**: 在 `_data/socials.yml` 编辑邮箱、GitHub 用户名和简历 PDF 路径
 - **简历内容**: 编辑 `_data/cv.yml`
-- **主页简介**: 编辑 `_pages/about.md`
+- **主页简介**: 编辑 `_pages/about.html`
 
 ### 添加项目
 

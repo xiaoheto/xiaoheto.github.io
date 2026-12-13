@@ -5,7 +5,7 @@
 ### 1. 基础设置
 
 - ✅ 克隆了 al-folio 模板（最新版本）
-- ✅ 项目目录：`/home/zining/Zining/zining.github.io`
+- ✅ 项目目录：`/home/zining/Zining/xiaoheto.github.io`
 
 ### 2. 个人信息配置
 
@@ -37,7 +37,7 @@
 
 ### 3. 页面内容
 
-#### `_pages/about.md` - 主页
+#### `_pages/about.html` - 主页
 
 - ✅ 个性化的自我介绍
 - ✅ 研究兴趣说明
@@ -54,7 +54,7 @@
 
 ### 4. 资源文件
 
-- ✅ 头像：`assets/img/prof_pic.jpg` (258KB)
+- ✅ 头像：`assets/img/prof_pic.jpg` (640 × 640)
 - ✅ 简历：`assets/pdf/cv.pdf` (69KB)
 
 ### 5. 部署工具
@@ -66,13 +66,13 @@
 ## 📦 项目文件结构
 
 ```
-zining.github.io/
+xiaoheto.github.io/
 ├── _config.yml              ✅ 已配置你的信息
 ├── _data/
 │   ├── cv.yml              ✅ 已填充简历数据
 │   └── socials.yml         ✅ 已配置社交链接
 ├── _pages/
-│   └── about.md            ✅ 已自定义主页内容
+│   └── about.html            ✅ 已自定义主页内容
 ├── _projects/
 │   ├── 1_specbridge.md     ✅ 新建
 │   ├── 2_operator_testing.md ✅ 新建
@@ -92,14 +92,14 @@ zining.github.io/
 ### 方法 1：使用部署脚本（推荐）
 
 ```bash
-cd /home/zining/Zining/zining.github.io
+cd /home/zining/Zining/xiaoheto.github.io
 ./deploy.sh
 ```
 
 ### 方法 2：手动部署
 
 ```bash
-cd /home/zining/Zining/zining.github.io
+cd /home/zining/Zining/xiaoheto.github.io
 
 # 1. 在 GitHub 创建仓库（名字必须是：xiaoheto.github.io）
 #    访问：https://github.com/new
@@ -141,7 +141,7 @@ git push -u origin main
 
 ```bash
 # 1. 编辑文件
-vim _pages/about.md  # 或其他文件
+vim _pages/about.html  # 或其他文件
 
 # 2. 提交更改
 git add .

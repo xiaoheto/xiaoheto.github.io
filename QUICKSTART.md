@@ -5,19 +5,20 @@
 ### 📁 项目结构
 
 ```
-zining.github.io/
+xiaoheto.github.io/
 ├── _config.yml          # 网站主配置文件（已更新你的信息）
 ├── _data/
 │   ├── cv.yml          # 简历数据（已填充）
 │   └── socials.yml     # 社交媒体链接（已配置）
 ├── _pages/
-│   ├── about.md        # 主页介绍（已自定义）
+│   ├── about.html        # 主页介绍（已自定义）
 │   └── cv.md           # CV 页面
 ├── _projects/          # 你的研究项目
 │   ├── 1_specbridge.md
 │   ├── 2_operator_testing.md
 │   └── 3_moe_acceleration.md
 ├── assets/
+│   ├── home/           # 首页样式、论文图与放大脚本
 │   ├── img/
 │   │   └── prof_pic.jpg    # 你的头像
 │   └── pdf/
@@ -30,7 +31,7 @@ zining.github.io/
 #### 方法 1: 使用部署脚本（推荐）
 
 ```bash
-cd /home/zining/Zining/zining.github.io
+cd /home/zining/Zining/xiaoheto.github.io
 ./deploy.sh
 ```
 
@@ -39,7 +40,7 @@ cd /home/zining/Zining/zining.github.io
 #### 方法 2: 手动部署
 
 ```bash
-cd /home/zining/Zining/zining.github.io
+cd /home/zining/Zining/xiaoheto.github.io
 
 # 1. 在 GitHub 创建仓库
 # 访问 https://github.com/new
@@ -67,6 +68,17 @@ git push -u origin main
 
 ### ✏️ 自定义内容
 
+#### 编辑首页
+
+首页由 Jekyll 从 `_pages/about.html` 生成，访问路径仍是 `/`。项目详情页和在线简历继续使用 al-folio。
+
+- 在 `_pages/about.html` 编辑简介、研究方向、论文和背景。顶部的 `portrait` 指向头像文件。
+- 英文姓名取自 `_data/cv.yml` 的 `cv.name`。GitHub、邮箱和 PDF 路径取自 `_data/socials.yml`。
+- 在 `assets/home/home.css` 调整字号、颜色和头像大小。放大交互由 `assets/home/figures.js` 提供。
+- 添加论文时复制 `article.publication`，更新标题、作者、链接和 `data-figure`。缩略图填入 `img` 的 `src`，原图填入 `a.figure-link` 的 `href`。
+
+布局、图标及放大交互参考 [Anqi Li 的主页](https://starrywiki.github.io/)。SpecBridge 方法图来自[项目官网](https://sites.google.com/view/specbridge)，预览图裁去了图注。校徽来自[上海交通大学](https://en.sjtu.edu.cn/favicon.ico)。
+
 #### 更新个人信息
 
 编辑 `_config.yml`:
@@ -74,7 +86,6 @@ git push -u origin main
 ```yaml
 first_name: Zining
 last_name: He
-email: hezining@sjtu.edu.cn
 url: https://xiaoheto.github.io
 ```
 
@@ -144,9 +155,9 @@ bundle exec jekyll serve
 
 ### 🎨 进一步自定义
 
-- **主题颜色**: 编辑 `_sass/_themes.scss`
-- **导航菜单**: 编辑 `_data/navigation.yml`
-- **添加出版物**: 编辑 `_bibliography/papers.bib`
+- 首页颜色在 `assets/home/home.css` 的 `:root` 中设置。
+- 首页导航在 `_pages/about.html` 的 `section-nav` 中设置。
+- 论文条目可同步到 `_bibliography/papers.bib`。
 - **添加新闻**: 在 `_news/` 目录添加文件
 
 ### 📚 更多资源
