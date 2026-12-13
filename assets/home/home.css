@@ -86,7 +86,7 @@ svg {
   position: fixed;
   top: calc(var(--content-top) + var(--nav-text-size) * var(--body-line-height) + var(--nav-bottom-padding) + 1px + var(--nav-bottom-gap));
   bottom: 20px;
-  width: var(--portrait-size);
+  width: 226px;
   overflow-y: auto;
   font-family: var(--font-ui);
 }
@@ -100,7 +100,7 @@ svg {
   height: var(--portrait-size);
   border-radius: 50%;
   object-fit: cover;
-  margin-bottom: 20px;
+  margin: 0 auto 20px;
   background: #edf3f9;
 }
 h1 {
@@ -119,12 +119,51 @@ h1 span {
   font-weight: 500;
   letter-spacing: 2px;
 }
+#contact {
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  font: 14px/1.5 var(--font-ui);
+}
+#contact:focus {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.email-row a {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.email-row button {
+  border: none;
+  padding: 0 4px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  min-height: 34px;
+  cursor: pointer;
+}
+.email-row button:hover {
+  color: var(--link);
+  text-decoration: underline;
+}
+#contact [role="status"] {
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
 .social-links {
   display: flex;
   flex-direction: column;
   gap: 2px;
   width: fit-content;
-  margin: 20px auto 0;
+  margin: 12px auto 0;
 }
 .social-links > a {
   display: flex;
@@ -470,7 +509,7 @@ html:has(.figure-dialog[open]) {
     text-align: left;
   }
   .portrait {
-    margin-bottom: 0;
+    margin: 0;
   }
   h1 {
     font-size: 26px;
@@ -479,13 +518,22 @@ html:has(.figure-dialog[open]) {
   h1 span {
     font-size: 20px;
   }
+  #contact {
+    margin: 16px 0 0;
+    width: 100%;
+    font-size: 15px;
+  }
+  .email-row button {
+    min-height: 40px;
+    padding: 0 8px;
+  }
   .social-links {
     flex-direction: row;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 4px 10px;
     width: auto;
-    margin: 20px 0 16px;
+    margin: 8px 0 12px;
   }
   .social-links > a {
     font-size: 14px;
@@ -547,11 +595,13 @@ html:has(.figure-dialog[open]) {
     width: 100%;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 420px) {
   .social-links {
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
+}
+@media (max-width: 360px) {
   .section-nav a {
     font-size: 13px;
   }
@@ -583,6 +633,8 @@ html:has(.figure-dialog[open]) {
     margin-left: 0;
     padding-top: 28px;
   }
+  .email-row button,
+  #contact [role="status"],
   .social-links,
   .section-nav,
   .site-footer,
