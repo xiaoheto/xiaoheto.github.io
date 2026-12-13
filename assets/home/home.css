@@ -119,15 +119,61 @@ h1 span {
   font-weight: 500;
   letter-spacing: 2px;
 }
-#contact {
-  width: fit-content;
-  max-width: 100%;
-  margin: 12px auto 0;
-  font: 14px/1.5 var(--font-ui);
+[popovertarget="contact"] {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  cursor: pointer;
+  text-underline-offset: 3px;
 }
-#contact:focus {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+#contact {
+  width: min(320px, calc(100% - 32px));
+  padding: 12px 20px 16px;
+  background: white;
+  color: var(--heading);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgb(20 25 31 / 14%);
+  font: 15px/1.5 var(--font-ui);
+}
+#contact::backdrop {
+  background: rgb(20 25 31 / 16%);
+}
+.contact-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  font: 20px/1.4 var(--font-heading);
+}
+.contact-heading button {
+  width: 36px;
+  height: 36px;
+  margin-right: -7px;
+  font: 24px/1 var(--font-ui);
+  color: var(--muted);
+}
+@supports selector(:popover-open) {
+  #about a[href="#contact"] {
+    display: none;
+  }
+}
+@supports not selector(:popover-open) {
+  .social-links > button[popovertarget],
+  .contact-heading button,
+  #about button[popovertarget] {
+    display: none;
+  }
+  #contact {
+    width: auto;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
 }
 .email-row {
   display: flex;
@@ -146,7 +192,7 @@ h1 span {
   color: var(--muted);
   font: inherit;
   font-size: 13px;
-  min-height: 34px;
+  min-height: 40px;
   cursor: pointer;
 }
 .email-row button:hover {
@@ -163,9 +209,9 @@ h1 span {
   flex-direction: column;
   gap: 2px;
   width: fit-content;
-  margin: 12px auto 0;
+  margin: 20px auto 0;
 }
-.social-links > a {
+.social-links > :is(a, button) {
   display: flex;
   align-items: center;
   gap: 13px;
@@ -180,7 +226,9 @@ h1 span {
   width: 20px;
   height: 20px;
 }
-.social-links a:hover {
+.social-links > :is(a, button):hover,
+#about button:hover {
+  text-decoration: underline;
   color: var(--link);
 }
 main {
@@ -219,7 +267,8 @@ h2 {
   letter-spacing: -0.5px;
   margin: 0 0 18px;
 }
-#about a {
+#about a,
+#about button {
   font-weight: 700;
 }
 .org-icon {
@@ -518,24 +567,15 @@ html:has(.figure-dialog[open]) {
   h1 span {
     font-size: 20px;
   }
-  #contact {
-    margin: 16px 0 0;
-    width: 100%;
-    font-size: 15px;
-  }
-  .email-row button {
-    min-height: 40px;
-    padding: 0 8px;
-  }
   .social-links {
     flex-direction: row;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 4px 10px;
     width: auto;
-    margin: 8px 0 12px;
+    margin: 18px 0 12px;
   }
-  .social-links > a {
+  .social-links > :is(a, button) {
     font-size: 14px;
     min-height: 44px;
     gap: 6px;
@@ -595,10 +635,11 @@ html:has(.figure-dialog[open]) {
     width: 100%;
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 500px) {
   .social-links {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: auto auto auto;
+    row-gap: 0;
   }
 }
 @media (max-width: 360px) {
@@ -633,6 +674,16 @@ html:has(.figure-dialog[open]) {
     margin-left: 0;
     padding-top: 28px;
   }
+  #contact {
+    display: block;
+    position: static;
+    width: fit-content;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .contact-heading,
   .email-row button,
   #contact [role="status"],
   .social-links,
