@@ -1,3 +1,20 @@
+const emailDetails = document.querySelector(".email-details");
+
+document.querySelector('a[href="#contact"]').addEventListener("click", () => {
+  emailDetails.open = true;
+});
+
+emailDetails.addEventListener("toggle", () => {
+  if (emailDetails.open) document.getElementById("contact").scrollIntoView({ block: "nearest" });
+});
+
+emailDetails.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && emailDetails.open) {
+    emailDetails.open = false;
+    emailDetails.querySelector("summary").focus();
+  }
+});
+
 const copyStatus = document.querySelector('#contact [role="status"]');
 let statusTimer;
 

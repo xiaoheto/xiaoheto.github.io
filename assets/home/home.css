@@ -45,7 +45,8 @@ a:hover {
   text-decoration: underline;
 }
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+summary:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 5px;
   border-radius: 2px;
@@ -119,61 +120,27 @@ h1 span {
   font-weight: 500;
   letter-spacing: 2px;
 }
-[popovertarget="contact"] {
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--link);
-  font: inherit;
+.email-details {
+  display: contents;
+}
+.email-details::details-content {
+  display: contents;
+}
+.email-details summary {
+  list-style: none;
   cursor: pointer;
   text-underline-offset: 3px;
 }
+.email-details summary::-webkit-details-marker {
+  display: none;
+}
+.email-details:not([open]) #contact {
+  display: none;
+}
 #contact {
-  width: min(320px, calc(100% - 32px));
-  padding: 12px 20px 16px;
-  background: white;
-  color: var(--heading);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  box-shadow: 0 8px 32px rgb(20 25 31 / 14%);
-  font: 15px/1.5 var(--font-ui);
-}
-#contact::backdrop {
-  background: rgb(20 25 31 / 16%);
-}
-.contact-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 6px;
-  margin-bottom: 6px;
-  border-bottom: 1px solid var(--rule);
-  font: 20px/1.4 var(--font-heading);
-}
-.contact-heading button {
-  width: 36px;
-  height: 36px;
-  margin-right: -7px;
-  font: 24px/1 var(--font-ui);
-  color: var(--muted);
-}
-@supports selector(:popover-open) {
-  #about a[href="#contact"] {
-    display: none;
-  }
-}
-@supports not selector(:popover-open) {
-  .social-links > button[popovertarget],
-  .contact-heading button,
-  #about button[popovertarget] {
-    display: none;
-  }
-  #contact {
-    width: auto;
-    padding: 0;
-    border: none;
-    box-shadow: none;
-  }
+  grid-column: 2 / -1;
+  min-width: 0;
+  font: 13px/1.5 var(--font-ui);
 }
 .email-row {
   display: flex;
@@ -190,14 +157,18 @@ h1 span {
   padding: 0 4px;
   background: transparent;
   color: var(--muted);
-  font: inherit;
-  font-size: 13px;
-  min-height: 40px;
+  min-width: 32px;
+  min-height: 32px;
   cursor: pointer;
+}
+#contact button svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: auto;
 }
 .email-row button:hover {
   color: var(--link);
-  text-decoration: underline;
 }
 #contact [role="status"] {
   text-align: center;
@@ -205,13 +176,14 @@ h1 span {
   font-size: 13px;
 }
 .social-links {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  width: fit-content;
+  display: grid;
+  grid-template-columns: 1fr max-content 1fr;
+  row-gap: 2px;
   margin: 20px auto 0;
 }
-.social-links > :is(a, button) {
+.social-links > a,
+.email-details summary {
+  grid-column: 2;
   display: flex;
   align-items: center;
   gap: 13px;
@@ -226,8 +198,8 @@ h1 span {
   width: 20px;
   height: 20px;
 }
-.social-links > :is(a, button):hover,
-#about button:hover {
+.social-links > a:hover,
+.email-details summary:hover {
   text-decoration: underline;
   color: var(--link);
 }
@@ -267,8 +239,7 @@ h2 {
   letter-spacing: -0.5px;
   margin: 0 0 18px;
 }
-#about a,
-#about button {
+#about a {
   font-weight: 700;
 }
 .org-icon {
@@ -568,14 +539,25 @@ html:has(.figure-dialog[open]) {
     font-size: 20px;
   }
   .social-links {
-    flex-direction: row;
+    grid-template-columns: repeat(5, auto);
     justify-content: space-between;
-    flex-wrap: wrap;
     gap: 4px 10px;
-    width: auto;
     margin: 18px 0 12px;
   }
-  .social-links > :is(a, button) {
+  #contact {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+    width: min(100%, 230px);
+    font-size: 14px;
+  }
+  .email-row button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .social-links > a,
+  .email-details summary {
+    grid-column: auto;
     font-size: 14px;
     min-height: 44px;
     gap: 6px;
@@ -637,8 +619,7 @@ html:has(.figure-dialog[open]) {
 }
 @media (max-width: 500px) {
   .social-links {
-    display: grid;
-    grid-template-columns: auto auto auto;
+    grid-template-columns: repeat(3, auto);
     row-gap: 0;
   }
 }
@@ -674,19 +655,19 @@ html:has(.figure-dialog[open]) {
     margin-left: 0;
     padding-top: 28px;
   }
-  #contact {
+  .social-links {
     display: block;
-    position: static;
-    width: fit-content;
-    margin: 0;
-    padding: 0;
-    border: none;
-    box-shadow: none;
   }
-  .contact-heading,
+  .email-details::details-content {
+    content-visibility: visible;
+  }
+  .email-details:not([open]) #contact {
+    display: block;
+  }
+  .social-links > a,
+  .email-details summary,
   .email-row button,
   #contact [role="status"],
-  .social-links,
   .section-nav,
   .site-footer,
   .figure-hint {

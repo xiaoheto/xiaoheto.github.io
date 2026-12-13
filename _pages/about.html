@@ -33,9 +33,15 @@ portrait: /assets/img/prof_pic.jpg
         />
       </symbol>
       <symbol id="icon-email" viewBox="0 0 24 24">
-        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2.4" y="4.8" width="19.2" height="14.4" rx="1.8" />
           <path d="m3.4 6 8.6 7 8.6-7" />
+        </g>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="8" y="8" width="13" height="13" rx="2" />
+          <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
         </g>
       </symbol>
       <symbol id="icon-scholar" viewBox="0 0 24 24">
@@ -75,9 +81,26 @@ portrait: /assets/img/prof_pic.jpg
           <a href="https://github.com/{{ site.data.socials.github_username }}"
             ><svg aria-hidden="true"><use href="#icon-github" /></svg>GitHub</a
           >
-          <button type="button" popovertarget="contact">
-            <svg aria-hidden="true"><use href="#icon-email" /></svg>Email
-          </button>
+          <details class="email-details">
+            <summary>
+              <svg aria-hidden="true"><use href="#icon-email" /></svg>Email
+            </summary>
+            <address id="contact" aria-label="Email addresses">
+              <div class="email-row">
+                <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
+                <button type="button" hidden aria-label="Copy university email" title="Copy email address">
+                  <svg aria-hidden="true"><use href="#icon-copy" /></svg>
+                </button>
+              </div>
+              <div class="email-row">
+                <a href="{{ site.data.socials.gmail.url }}">{{ site.data.socials.gmail.url | remove_first: 'mailto:' }}</a>
+                <button type="button" hidden aria-label="Copy Gmail address" title="Copy email address">
+                  <svg aria-hidden="true"><use href="#icon-copy" /></svg>
+                </button>
+              </div>
+              <div role="status"></div>
+            </address>
+          </details>
           <a
             href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}&amp;hl=en"
             target="_blank"
@@ -91,21 +114,6 @@ portrait: /assets/img/prof_pic.jpg
             ><svg aria-hidden="true"><use href="#icon-cv" /></svg>CV</a
           >
         </nav>
-        <address id="contact" popover="auto" aria-label="Email addresses">
-          <div class="contact-heading">
-            <strong>Email</strong>
-            <button type="button" popovertarget="contact" popovertargetaction="hide" aria-label="Close email addresses">×</button>
-          </div>
-          <div class="email-row">
-            <a href="mailto:{{ site.data.socials.email }}">{{ site.data.socials.email }}</a>
-            <button type="button" hidden aria-label="Copy university email">Copy</button>
-          </div>
-          <div class="email-row">
-            <a href="{{ site.data.socials.gmail.url }}">{{ site.data.socials.gmail.url | remove_first: 'mailto:' }}</a>
-            <button type="button" hidden aria-label="Copy Gmail address">Copy</button>
-          </div>
-          <div role="status"></div>
-        </address>
       </aside>
       <main id="main" tabindex="-1">
         <nav class="section-nav" aria-label="On this page">
@@ -129,10 +137,7 @@ portrait: /assets/img/prof_pic.jpg
             I work on translating natural language into formal specifications in Lean and testing whether neural network operators behave consistently
             across GPUs and NPUs. I’ve also worked on speeding up inference for mixture-of-experts models.
           </p>
-          <p>
-            Feel free to <button type="button" popovertarget="contact">get in touch</button><a href="#contact">get in touch</a> if you’d like to
-            discuss research or collaborate.
-          </p>
+          <p>Feel free to <a href="#contact">get in touch</a> if you’d like to discuss research or collaborate.</p>
         </section>
 
         <section id="research" aria-labelledby="research-title">
