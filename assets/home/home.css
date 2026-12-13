@@ -345,6 +345,17 @@ h2 {
   margin: 3px 0 0;
   font-size: 16px;
 }
+.honors-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+}
+.honors-list strong {
+  color: var(--heading);
+}
 .site-footer {
   display: flex;
   justify-content: space-between;
