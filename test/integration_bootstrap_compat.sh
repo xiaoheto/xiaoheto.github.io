@@ -7,22 +7,31 @@ cleanup() {
 }
 trap cleanup EXIT
 
+fail() {
+  echo "FAIL: $1" >&2
+  exit 1
+}
+
 site_no_compat="${tmp_dir}/site-no-compat"
 site_with_compat="${tmp_dir}/site-with-compat"
 override_file="${tmp_dir}/compat-override.yml"
 
 bundle exec jekyll build -d "${site_no_compat}" >/dev/null
 
-index_no_compat="${site_no_compat}/index.html"
-grep -q '/assets/css/tailwind.css' "${index_no_compat}"
-if grep -q '/assets/css/bootstrap-compat.css' "${index_no_compat}"; then
-  echo "unexpected bootstrap compatibility stylesheet in default build" >&2
-  exit 1
-fi
-if grep -qiE '<script[^>]+src=["'"'"'][^"'"'"']*jquery[^"'"'"']*["'"'"']' "${index_no_compat}"; then
-  echo "unexpected jquery runtime script in default build" >&2
-  exit 1
-fi
+# The homepage has its own HTML and CSS. The projects page uses al-folio's
+# shared head and scripts, where the compatibility switch takes effect.
+home="${site_no_compat}/index.html"
+projects="${site_no_compat}/projects/index.html"
+grep -qF '/assets/home/home.css' "${home}" || fail "homepage stylesheet missing from ${home}"
+grep -qF '/assets/css/tailwind.css' "${projects}" || fail "Tailwind stylesheet missing from ${projects}"
+for page in "${home}" "${projects}"; do
+  if grep -qE '/assets/(css/bootstrap-compat\.css|js/bootstrap-compat\.js)' "${page}"; then
+    fail "unexpected Bootstrap compatibility assets in ${page}"
+  fi
+  if grep -qiE '<script[^>]+src=["'"'"'][^"'"'"']*jquery[^"'"'"']*["'"'"']' "${page}"; then
+    fail "unexpected jQuery runtime script in ${page}"
+  fi
+done
 
 cat >"${override_file}" <<'YAML'
 al_folio:
@@ -33,10 +42,10 @@ YAML
 
 bundle exec jekyll build --config "_config.yml,${override_file}" -d "${site_with_compat}" >/dev/null
 
-index_with_compat="${site_with_compat}/index.html"
-grep -q '/assets/css/bootstrap-compat.css' "${index_with_compat}"
-grep -q '/assets/js/bootstrap-compat.js' "${index_with_compat}"
-[ -f "${site_with_compat}/assets/css/bootstrap-compat.css" ]
-[ -f "${site_with_compat}/assets/js/bootstrap-compat.js" ]
+projects_with_compat="${site_with_compat}/projects/index.html"
+for asset in /assets/css/bootstrap-compat.css /assets/js/bootstrap-compat.js; do
+  grep -qF "${asset}" "${projects_with_compat}" || fail "${asset} missing from ${projects_with_compat}"
+  [ -f "${site_with_compat}${asset}" ] || fail "${asset} referenced but not published"
+done
 
 echo "bootstrap compatibility integration checks passed"

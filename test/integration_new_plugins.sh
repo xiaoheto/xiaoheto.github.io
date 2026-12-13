@@ -76,6 +76,11 @@ override="${tmp_dir}/protect-email.yml"
 printf 'protect_email: true\n' >"${override}"
 protected_site="$(build protected --config "_config.yml,${override}")"
 
+# Only pages using the shared al-folio layout load its plugin assets.
+default_projects="${default_site}/projects/index.html"
+protected_projects="${protected_site}/projects/index.html"
+[ -f "${default_projects}" ] || fail "default projects page was not built"
+
 # Scope note: this asserts the gating and the runtime, NOT that site-wide
 # addresses are obfuscated. `al_folio_core`'s metadata.liquid renders social
 # emails itself (`mailto:{{ social[1] | encode_email }}`), so the plugin is not
@@ -83,17 +88,17 @@ protected_site="$(build protected --config "_config.yml,${override}")"
 # core's socials through the plugin needs a change in that gem; until then,
 # asserting "no mailto: anywhere" would be asserting something untrue, and
 # asserting "mailto: still present" would codify the gap as correct.
-grep -q 'assets/al_email_protect/js/email-protect.js' "${protected_site}/index.html" \
+grep -q 'assets/al_email_protect/js/email-protect.js' "${protected_projects}" \
   || fail "email-protect runtime not loaded with protect_email on"
 [ -f "${protected_site}/assets/al_email_protect/js/email-protect.js" ] \
   || fail "email-protect runtime referenced but not published"
-grep -q 'assets/al_email_protect/css/email-protect.css' "${protected_site}/index.html" \
+grep -q 'assets/al_email_protect/css/email-protect.css' "${protected_projects}" \
   || fail "email-protect stylesheet not loaded with protect_email on"
 [ -f "${protected_site}/assets/al_email_protect/css/email-protect.css" ] \
   || fail "email-protect stylesheet referenced but not published"
 
 # ...and with it off (the default), the plugin costs nothing.
-grep -q 'al_email_protect' "${default_site}/index.html" \
+grep -q 'al_email_protect' "${default_projects}" "${default_site}/index.html" \
   && fail "email-protect assets loaded while disabled"
 
 echo "new plugin integration checks passed"
