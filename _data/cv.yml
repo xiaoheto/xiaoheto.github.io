@@ -6,7 +6,7 @@ cv:
   website: https://xiaoheto.github.io
   location: Shanghai, China
   image: ""
-  summary: Computer Science undergraduate at Shanghai Jiao Tong University with experience in multimodal large-model algorithms, LLM inference, AI systems, and formal verification.
+  summary: Computer science undergraduate at Shanghai Jiao Tong University working on program verification, specification synthesis, and efficient AI systems.
 
   social_networks:
     - network: GitHub
@@ -24,14 +24,20 @@ cv:
         score: ""
         courses: ""
         highlights:
-          - Focus on AI systems, formal verification, and machine learning
-          - Undergraduate research in multiple projects
+          - Expected graduation in June 2028
 
     Experience:
+      - company: Shanghai Jiao Tong University
+        position: Operator Verification in Lean
+        location: Shanghai, China
+        summary: I work with Professor Yun Lin to verify computational operators in Lean. I use feedback from failed proofs to revise implementations and check them against their specifications.
+
       - company: Shanghai Chuangzhi Academy
         position: Algorithm Intern, Multimodal Large Models
         location: Shanghai, China
-        summary: Algorithm internship in the multimodal large-model direction, approximately two months.
+        start_date: 2026-07
+        end_date: 2026-09
+        summary: Contributed to the development and optimization of MOSS-TTS, a large text-to-speech model.
 
       - company: SpecBridge - Natural Language to Lean Specifications
         position: Undergraduate Research Assistant
@@ -48,10 +54,7 @@ cv:
         location: Shanghai Jiao Tong University
         start_date: 2026-02
         end_date: Present
-        summary: Developed a CUDA/CANN differential testing pipeline to compare neural-network operator semantics and support GPU/NPU reliability debugging.
-        highlights:
-          - Built differential testing framework for cross-architecture operator validation
-          - Supports GPU and NPU reliability debugging
+        summary: Built a differential testing tool that runs neural network operators on GPUs and NPUs with identical inputs and compares their outputs to identify numerical discrepancies.
 
       - company: Adaptive Acceleration for MoE Large Language Models
         position: Project Member
@@ -82,7 +85,7 @@ cv:
       - name: AI Systems
         level: Advanced
         icon: fa-solid fa-brain
-        keywords: "PyTorch, CUDA, Huawei CANN, GPU/NPU operator testing, MoE inference profiling"
+        keywords: "PyTorch, CUDA, GPU/NPU operator testing, MoE inference profiling"
 
       - name: Formal Methods
         level: Intermediate
@@ -99,7 +102,7 @@ cv:
         summary: "Native speaker"
 
       - name: English
-        summary: "Fluent"
+        summary: "TOEFL iBT 5.0/6.0"
 
     Interests:
       - name: AI Systems
