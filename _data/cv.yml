@@ -52,7 +52,7 @@ cv:
         location: Shanghai Jiao Tong University
         start_date: 2026-02
         end_date: Present
-        summary: Built a differential testing tool that runs neural network operators on GPUs and NPUs with identical inputs and compares their outputs to identify numerical discrepancies.
+        summary: Helped build a differential testing tool that runs neural network operators on GPUs and NPUs with identical inputs and compares their outputs to identify numerical discrepancies.
 
       - company: MoE Inference Acceleration
         position: Project Member
