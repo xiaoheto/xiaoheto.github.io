@@ -6,7 +6,7 @@ cv:
   website: https://xiaoheto.github.io
   location: Shanghai, China
   image: ""
-  summary: Computer science undergraduate at Shanghai Jiao Tong University and a member of Prof. Yun Lin’s CoPhi Research Group. My interests include formal verification, efficient AI systems, and multimodal foundation models.
+  summary: I study Computer Science and Technology at Shanghai Jiao Tong University. I’m an undergraduate research intern in Prof. Yun Lin’s CoPhi Research Group.
 
   social_networks:
     - network: GitHub
@@ -30,7 +30,7 @@ cv:
       - company: CoPhi Research Group, Shanghai Jiao Tong University
         position: Undergraduate Research Intern
         location: Shanghai, China
-        summary: Co-authored SpecBridge with the group under the supervision of Prof. Yun Lin. My current work uses feedback from failed Lean proofs to revise computational operators and check them against their specifications.
+        summary: I co-authored SpecBridge during my internship at CoPhi. I now use feedback from failed Lean proofs to revise computational operators and check them against their specifications.
 
       - company: Shanghai Chuangzhi Academy
         position: Algorithm Intern, Multimodal Large Models
@@ -63,16 +63,6 @@ cv:
         highlights:
           - Profiled Qwen1.5-MoE and DeepSeek-V2 with PyTorch hooks and MMLU scripts
           - Reduced latency by 12% on Qwen1.5-MoE prefill and 5% on DeepSeek-V2 token generation
-
-      - company: Intent-Based Test Case Generation
-        position: Undergraduate Research Assistant
-        location: Shanghai Jiao Tong University
-        start_date: 2025-09
-        end_date: 2025-12
-        summary: Converted structured and semantic testing intents into executable tests for targeted coverage and bug finding.
-        highlights:
-          - Developed intent-to-test generation framework
-          - Improved test coverage through semantic analysis
 
     Skills:
       - name: Programming Languages
