@@ -6,7 +6,7 @@ cv:
   website: https://xiaoheto.github.io
   location: Shanghai, China
   image: ""
-  summary: Computer science undergraduate at Shanghai Jiao Tong University working on program verification, specification synthesis, and efficient AI systems.
+  summary: Computer science undergraduate at Shanghai Jiao Tong University and a member of Prof. Yun Lin’s CoPhi Research Group. My interests include formal verification, efficient AI systems, and multimodal foundation models.
 
   social_networks:
     - network: GitHub
@@ -27,10 +27,10 @@ cv:
           - Expected graduation in June 2028
 
     Experience:
-      - company: Shanghai Jiao Tong University
-        position: Operator Verification in Lean
+      - company: CoPhi Research Group, Shanghai Jiao Tong University
+        position: Undergraduate Research Intern
         location: Shanghai, China
-        summary: I work with Professor Yun Lin to verify computational operators in Lean. I use feedback from failed proofs to revise implementations and check them against their specifications.
+        summary: Co-authored SpecBridge with the group under the supervision of Prof. Yun Lin. My current work uses feedback from failed Lean proofs to revise computational operators and check them against their specifications.
 
       - company: Shanghai Chuangzhi Academy
         position: Algorithm Intern, Multimodal Large Models
@@ -39,24 +39,22 @@ cv:
         end_date: 2026-09
         summary: Contributed to the development and optimization of MOSS-TTS, a large text-to-speech model.
 
-      - company: SpecBridge - Natural Language to Lean Specifications
-        position: Undergraduate Research Assistant
-        location: Shanghai Jiao Tong University
+      - company: CoPhi Research Group, Shanghai Jiao Tong University
+        position: SpecBridge
         start_date: 2026-01
         end_date: 2026-06
-        summary: NeurIPS 2026 accepted, third author. Contributed to the development and evaluation of a reconstruction-guided pipeline for translating natural-language requirements and fixed signatures into Lean specifications.
+        summary: "SpecBridge: Learning Natural-Language Formalization Plans for the Formal Specification Synthesis Task. Accepted at NeurIPS 2026. Zining He is the third author."
         highlights:
-          - Supported Python-based checks, Lean proof-obligation validation, and CLEVER experiments
-          - Project reported 6.1/15.2/28.4 percentage-point gains over few-shot + CoT baselines
+          - Helped evaluate generated specifications using Python checks, Lean proof obligations, and the CLEVER benchmark.
 
-      - company: Cross-Architecture Operator Differential Testing
+      - company: Cross-Architecture Operator Testing
         position: Undergraduate Research Assistant
         location: Shanghai Jiao Tong University
         start_date: 2026-02
         end_date: Present
         summary: Built a differential testing tool that runs neural network operators on GPUs and NPUs with identical inputs and compares their outputs to identify numerical discrepancies.
 
-      - company: Adaptive Acceleration for MoE Large Language Models
+      - company: MoE Inference Acceleration
         position: Project Member
         location: SJTU Undergraduate Innovation Practice Program
         start_date: 2026-01
