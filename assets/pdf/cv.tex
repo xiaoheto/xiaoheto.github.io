@@ -10,9 +10,11 @@
 \input{glyphtounicode}
 \pdfgentounicode=1
 
-\definecolor{ink}{HTML}{192E42}
-\definecolor{accent}{HTML}{116461}
-\definecolor{muted}{HTML}{45586A}
+\definecolor{ink}{HTML}{333A42}
+\definecolor{heading}{HTML}{102F52}
+\definecolor{accent}{HTML}{145BA6}
+\definecolor{divider}{HTML}{AAC1D7}
+\definecolor{muted}{HTML}{526174}
 \hypersetup{pdfauthor={Zining He},pdftitle={Zining He | Curriculum Vitae},
   colorlinks=true,urlcolor=accent}
 \pagestyle{empty}
@@ -21,21 +23,23 @@
 \raggedright
 
 \newcommand{\cvsection}[1]{%
-  \par\addvspace{13pt}
-  {\sffamily\bfseries\fontsize{11}{13}\selectfont\color{accent}\MakeUppercase{#1}%
-   \hspace{8pt}\leaders\hrule height 3.8pt depth -3.4pt\hfill\kern0pt\par}
-  \vspace{4pt}}
+  \par\addvspace{15pt}
+  {\sffamily\bfseries\fontsize{13}{15}\selectfont\color{accent}\MakeUppercase{#1}%
+   \hspace{9pt}\color{divider}\leaders\hrule height 4.6pt depth -4pt\hfill\kern0pt\par}
+  \vspace{5pt}}
+\newcommand{\entrytitle}[1]{%
+  {\sffamily\bfseries\fontsize{12.5}{14.5}\selectfont
+   \hypersetup{urlcolor=heading}\color{heading}#1}}
 \newcommand{\entry}[2]{%
-  \par\addvspace{7pt}
-  {\sffamily\bfseries\fontsize{12.5}{14.5}\selectfont #1\hfill
-   {\normalfont\sffamily\small\color{muted}#2}\par}
-  \vspace{1.5pt}}
-\newcommand{\labeltext}[1]{{\sffamily\bfseries #1}\enspace}
+  \par\addvspace{9pt}
+  \entrytitle{#1}\hfill{\sffamily\small\color{muted}#2}\par
+  \vspace{3pt}}
+\newcommand{\labeltext}[1]{{\sffamily\bfseries\color{heading}#1}\enspace}
 
 \begin{document}
 \color{ink}
-\fontsize{10.5}{13.7}\selectfont
-{\fontsize{26}{29}\selectfont\bfseries Zining He}\hfill
+\fontsize{10.5}{14.2}\selectfont
+{\fontsize{26}{29}\selectfont\bfseries\color{heading}Zining He}\hfill
 {\sffamily\color{muted}Shanghai, China}\par
 \vspace{4pt}
 {\sffamily
@@ -50,8 +54,8 @@
 B.S. in Computer Science and Technology
 
 \cvsection{Publication}
-\href{https://sites.google.com/view/specbridge}{\textbf{SpecBridge: Learning Natural-Language Formalization Plans for the\newline Formal Specification Synthesis Task}}\par
-\vspace{2pt}
+\entrytitle{\href{https://sites.google.com/view/specbridge}{SpecBridge: Learning Natural-Language Formalization Plans for the\newline Formal Specification Synthesis Task}\par}
+\vspace{3pt}
 \labeltext{Accepted at NeurIPS 2026}Zining He (third author), CoPhi Research Group.\par
 Contributed to the translation of natural-language requirements into Lean specifications and evaluated the results using Python checks, Lean proof obligations, and the CLEVER benchmark.
 \href{https://xiaoheto.github.io/projects/1_specbridge/}{Project and contributions}
