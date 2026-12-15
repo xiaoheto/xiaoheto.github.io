@@ -126,27 +126,30 @@ portrait: /assets/img/prof_pic.jpg
         <section id="about" aria-labelledby="about-title">
           <h2 id="about-title">About Me</h2>
           <p>
-            I’m <strong>{{ site.data.cv.cv.name }}</strong> (<span lang="zh-Hans">何子宁</span>), an undergraduate studying Computer Science and
-            Technology at
+            I’m <strong>{{ site.data.cv.cv.name }}</strong> (<span lang="zh-Hans">何子宁</span>), an undergraduate in Computer Science and Technology
+            at
             <a href="https://www.sjtu.edu.cn/"
               ><img class="org-icon" src="{{ '/assets/home/sjtu.ico' | relative_url }}" width="22" height="22" alt="" /> Shanghai Jiao Tong
               University</a
-            >. I’m a member of the <a href="http://linyun.info/team.html">CoPhi research group</a> and expect to graduate in June 2028.
+            >. I work with <a href="http://linyun.info/">Prof. Yun Lin</a> in the <a href="http://linyun.info/team.html">CoPhi Research Group</a>.
           </p>
           <p>
-            I work on translating natural language into formal specifications in Lean and testing whether neural network operators behave consistently
-            across GPUs and NPUs. I’ve also worked on speeding up inference for mixture-of-experts models.
+            During my research internship at CoPhi, I co-authored <a href="#publications">SpecBridge</a>, our NeurIPS 2026 paper on translating
+            natural-language requirements into Lean specifications. I now use Lean to verify implementations of computational operators.
           </p>
-          <p>Feel free to <a href="#contact">get in touch</a> if you’d like to discuss research or collaborate.</p>
         </section>
 
         <section id="research" aria-labelledby="research-title">
           <h2 id="research-title">Research Interests</h2>
           <p>
-            My interests span <strong>formal verification</strong>, <strong>efficient AI systems</strong>, and
-            <strong>multimodal foundation models</strong>. I’m interested in using formal proofs to verify neural network operators and making large
-            language model inference more efficient. I’m also exploring research on video understanding and generation, world models, and efficient
-            multimodal learning.
+            My work in <strong>formal verification</strong> asks how we can tell whether a specification captures what a user meant. For example, a
+            specification for sorting should require the output to preserve every occurrence of each input value, as well as put the values in order.
+            I’m interested in how executable tests and proofs can reveal missing requirements like this one.
+          </p>
+          <p>
+            I’m also interested in <strong>efficient AI systems</strong> and <strong>multimodal models</strong>. My work on mixture-of-experts
+            inference and speech generation has made me curious about how much computation a model can save while preserving the quality of its
+            output.
           </p>
         </section>
 
@@ -180,10 +183,15 @@ portrait: /assets/img/prof_pic.jpg
                   >SpecBridge: Learning Natural-Language Formalization Plans for the Formal Specification Synthesis Task</a
                 >
               </h3>
-              <p class="authors"><strong>{{ site.data.cv.cv.name }}</strong> (third author)</p>
-              <p class="venue">Accepted at NeurIPS 2026</p>
+              <p class="venue">Accepted at the Conference on Neural Information Processing Systems (NeurIPS 2026)</p>
+              <p class="authors">Wenjie Zhang, Yun Lin, <strong>{{ site.data.cv.cv.name }}</strong>, Meiqi Wu, and Jin Song Dong</p>
+              <p>
+                I helped evaluate the generated specifications with Python checks, Lean proof obligations, and experiments on the CLEVER benchmark.
+              </p>
               <div class="paper-links">
+                <a href="https://arxiv.org/abs/2612.01482">Paper</a>
                 <a href="https://sites.google.com/view/specbridge">Project website</a>
+                <a href="https://github.com/code-philia/specbridge">Code and data</a>
                 <a href="{{ '/projects/1_specbridge/' | relative_url }}">My contributions</a>
               </div>
             </div>
@@ -207,8 +215,8 @@ portrait: /assets/img/prof_pic.jpg
                 <span class="date">Jan. – Jul. 2026</span>
               </div>
               <p>
-                Our adaptive expert allocation strategy reduced prefill latency by 12% on Qwen1.5-MoE and token generation latency by 5% on
-                DeepSeek-V2.
+                I profiled two models with PyTorch to evaluate our adaptive expert allocation strategy. It reduced prefill latency by 12% on
+                Qwen1.5-MoE and token generation latency by 5% on DeepSeek-V2.
               </p>
             </article>
             <article class="experience">
@@ -216,17 +224,24 @@ portrait: /assets/img/prof_pic.jpg
                 <h4>Intent-Based Test Case Generation</h4>
                 <span class="date">Sep. – Dec. 2025</span>
               </div>
-              <p>I translated descriptions of what a test should cover into executable test cases.</p>
+              <p>I turned descriptions of intended program behavior into executable test cases.</p>
             </article>
           </div>
           <div class="background-group">
-            <h3>Internship</h3>
+            <h3>Internships</h3>
             <article class="experience">
               <div class="entry-heading">
-                <h4>Shanghai Chuangzhi Academy</h4>
+                <h4>Undergraduate Research Intern · CoPhi Research Group</h4>
+              </div>
+              <p>Shanghai Jiao Tong University · Prof. Yun Lin</p>
+              <p>I contributed to SpecBridge’s pipeline for turning requirements and function signatures into Lean specifications.</p>
+            </article>
+            <article class="experience">
+              <div class="entry-heading">
+                <h4>Algorithm Intern · Shanghai Chuangzhi Academy</h4>
                 <span class="date">Jul. – Sep. 2026</span>
               </div>
-              <p>As an algorithm intern, I helped develop and optimize MOSS-TTS, a large text-to-speech model.</p>
+              <p>I helped develop and optimize MOSS-TTS, a large text-to-speech model.</p>
             </article>
           </div>
           <div class="background-group">
